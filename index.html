@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Velvet</title>
+<meta name="description" content="Group chat and calls for Windows. Free.">
+<meta property="og:title" content="Velvet for Windows">
+<meta property="og:description" content="Group chat and calls. Free.">
+<meta name="theme-color" content="#2c0710">
+<link rel="icon" href="icon.png">
+<link rel="preload" href="unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Unbounded; src: url(unbounded-latin-wght-normal.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: Inter; src: url(inter-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { color-scheme: dark; --ground: #060405; --text: #ece4e7; --soft: #b5aaaf; --blush: #f7e4ea; --rose: #f27a8e; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--ground); color: var(--text); font: 17px/1.6 Inter, system-ui, sans-serif; overflow-x: clip; }
+h1, h2, .brand { font-family: Unbounded, Inter, sans-serif; color: var(--blush); margin: 0; line-height: 1.12; text-wrap: balance; }
+h1 { font-size: clamp(32px, 4.6vw, 54px); font-weight: 700; letter-spacing: -.02em; max-width: 15em; }
+h2 { font-size: clamp(20px, 2.2vw, 26px); font-weight: 600; }
+p { margin: 0; }
+a { color: var(--rose); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--rose); outline-offset: 4px; border-radius: 6px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-inline: max(5vw, 18px); }
+
+/* The app's own light: one warm lamp from the top left. */
+.hero { background: radial-gradient(ellipse 75% 85% at 12% 0%, #5a0a1d 0%, #2c0710 42%, transparent 100%); }
+header { display: flex; align-items: center; gap: 12px; padding-block: 22px; }
+header img { width: 42px; height: 42px; }
+.brand { font-weight: 700; font-size: 22px; }
+.intro { padding-block: clamp(28px, 5vw, 60px) clamp(32px, 4vw, 52px); }
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 32px; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 0 28px; border-radius: 12px;
+  background: var(--blush); color: #3a0612; font-weight: 700; font-size: 18px; text-decoration: none; }
+.button:hover { background: #fff; }
+.meta { color: var(--soft); font-size: 15px; }
+figure { margin: 0; }
+.shot { display: block; width: 100%; height: auto; border: 1px solid #3a1a23; border-radius: 12px; box-shadow: 0 30px 80px #000a; }
+figcaption { margin-top: 12px; color: var(--soft); font-size: 14px; }
+
+/* Heading on the left, plain writing on the right. */
+.row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px 48px; }
+.row > div { max-width: 64ch; display: grid; gap: 1em; }
+.about { padding-block: clamp(56px, 8vw, 100px); }
+.more { background: #26070d; }
+.more > .wrap { padding-block: clamp(44px, 6vw, 76px); display: grid; gap: clamp(40px, 5vw, 60px); }
+#notes { white-space: pre-line; overflow-wrap: anywhere; }
+@media (max-width: 700px) { .row { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .button { width: 100%; } }
+</style>
+</head>
+<body>
+<div class="hero">
+  <header class="wrap"><img src="logo.svg" alt=""><span class="brand">velvet</span></header>
+  <main class="wrap intro">
+    <h1>Chat, call and watch YouTube with your friends</h1>
+    <div class="get">
+      <!-- Without JavaScript, or if GitHub's API can't be reached, this still leads to the newest release. -->
+      <a class="button" id="download" href="https://github.com/qaeefebrahem-ctrl/velvet-releases/releases/latest">Download for Windows</a>
+      <p class="meta" id="meta" aria-live="polite">Latest version, from GitHub</p>
+    </div>
+  </main>
+  <figure class="wrap">
+    <img class="shot" src="app.png" width="1920" height="1200" alt="A channel called general in Velvet, with three people planning a meetup.">
+    <figcaption>The people and messages here are made up.</figcaption>
+  </figure>
+</div>
+
+<section class="wrap about row">
+  <h2>How it works</h2>
+  <div>
+    <p>You make a space, send your friends the code, and they’re in. Spaces have channels, and any channel can have a call with cameras and screen share.</p>
+    <p>In a call you can put on a YouTube video and it plays at the same time for everyone. Calls go straight between your computers, so they work best with five people or fewer.</p>
+    <p>You can also send voice messages, or write something now that stays locked until a date you pick.</p>
+    <p>It’s free.</p>
+  </div>
+</section>
+
+<div class="more">
+  <div class="wrap">
+    <section class="row">
+      <h2>Installing</h2>
+      <div>
+        <p>Run the file you downloaded. Windows will probably say it protected your PC, because the app doesn’t have a paid signing certificate. If you’re happy to go ahead, click <b>More info</b>, then <b>Run anyway</b>.</p>
+        <p>After that it updates itself.</p>
+      </div>
+    </section>
+    <section class="row">
+      <h2 id="new">What’s new</h2>
+      <div>
+        <p id="notes">Read what changed in each version on GitHub.</p>
+        <p><a href="https://github.com/qaeefebrahem-ctrl/velvet-releases/releases">Older versions</a></p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+{
+  // Ask GitHub for the newest published release and point the button at its installer.
+  const api = "https://api.github.com/repos/qaeefebrahem-ctrl/velvet-releases/releases/latest";
+  const files = "https://github.com/qaeefebrahem-ctrl/velvet-releases/releases/download/";
+  const $ = (id) => document.getElementById(id);
+  let checked = 0;
+
+  const refresh = async () => {
+    checked = Date.now();
+    try {
+      const res = await fetch(api, { cache: "no-cache" });
+      if (!res.ok) throw new Error(res.status);
+      const release = await res.json();
+      const exe = release.assets.find((a) => /\.exe$/i.test(a.name) && a.browser_download_url.startsWith(files));
+      if (!exe) throw new Error("no installer in the newest release");
+      const version = release.tag_name.replace(/^v/, "");
+      const date = new Date(release.published_at).toLocaleDateString("en", { day: "numeric", month: "long", year: "numeric" });
+      $("download").href = exe.browser_download_url;
+      $("meta").textContent = `Version ${version}, ${(exe.size / 1e6).toFixed(1)} MB, ${date}`;
+      $("new").textContent = `New in ${version}`;
+      if (release.body) $("notes").textContent = release.body;
+    } catch {
+      // Never leave an old installer on the button: fall back to GitHub's own "latest" page.
+      $("download").href = "https://github.com/qaeefebrahem-ctrl/velvet-releases/releases/latest";
+      $("meta").textContent = "Opens the latest version on GitHub";
+    }
+  };
+  refresh();
+  // A tab left open checks again when someone comes back to it.
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && Date.now() - checked > 5 * 60_000) refresh();
+  });
+}
+</script>
+</body>
+</html>
